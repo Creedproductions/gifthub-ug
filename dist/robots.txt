@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /track
+Disallow: /receipt
+Disallow: /api/
 
 Sitemap: https://gifthubug.creedmotions.store/sitemap.xml

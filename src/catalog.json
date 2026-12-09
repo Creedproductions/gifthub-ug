@@ -1,0 +1,957 @@
+{
+ "packageExtras": {
+  "Simple": 0,
+  "Signature": 35000,
+  "Grand": 80000
+ },
+ "deliveryFees": {
+  "Central Kampala": 8000,
+  "Greater Kampala": 12000,
+  "Wakiso": 20000,
+  "Entebbe": 25000,
+  "Other area": 0
+ },
+ "products": [
+  {
+   "id": "birthday-bliss",
+   "name": "Birthday Bliss",
+   "price": 85000,
+   "options": [
+    "Chocolate",
+    "Vanilla",
+    "Red velvet",
+    "Lemon"
+   ]
+  },
+  {
+   "id": "birthday-main",
+   "name": "Main Character Birthday",
+   "price": 145000,
+   "options": [
+    "Chocolate",
+    "Vanilla",
+    "Red velvet"
+   ]
+  },
+  {
+   "id": "birthday-cupcake-box",
+   "name": "Birthday Cupcake Parade",
+   "price": 65000,
+   "options": [
+    "Chocolate",
+    "Vanilla",
+    "Mixed box"
+   ]
+  },
+  {
+   "id": "graduate-glow",
+   "name": "Graduate Glow",
+   "price": 110000,
+   "options": [
+    "Classic red",
+    "Bright mixed",
+    "White & green"
+   ]
+  },
+  {
+   "id": "next-chapter",
+   "name": "The Next Chapter",
+   "price": 175000,
+   "options": [
+    "Bold & bright",
+    "Warm neutrals",
+    "Green & gold"
+   ]
+  },
+  {
+   "id": "graduate-keepsake",
+   "name": "Name & Year Keepsake",
+   "price": 55000,
+   "options": [
+    "Name only",
+    "Name + class year",
+    "Short quote"
+   ]
+  },
+  {
+   "id": "welcome-little-one",
+   "name": "Welcome, Little One",
+   "price": 130000,
+   "options": [
+    "Soft neutral",
+    "Blush",
+    "Sky"
+   ]
+  },
+  {
+   "id": "family-soft-start",
+   "name": "A Soft Start",
+   "price": 185000,
+   "options": [
+    "Soft neutral",
+    "Blush",
+    "Sky"
+   ]
+  },
+  {
+   "id": "baby-first-days",
+   "name": "Baby’s First Days Box",
+   "price": 75000,
+   "options": [
+    "0–3 months",
+    "3–6 months",
+    "6–12 months"
+   ]
+  },
+  {
+   "id": "peace-offering",
+   "name": "Peace Offering",
+   "price": 75000,
+   "options": [
+    "Red roses",
+    "Soft blush",
+    "White & green"
+   ]
+  },
+  {
+   "id": "sincere-sorry",
+   "name": "Truly Sorry",
+   "price": 125000,
+   "options": [
+    "Red roses",
+    "Soft blush",
+    "White & green"
+   ]
+  },
+  {
+   "id": "christmas-table",
+   "name": "Christmas Table Hamper",
+   "price": 160000,
+   "options": [
+    "Classic red & green",
+    "Modern gold",
+    "Family fun"
+   ]
+  },
+  {
+   "id": "festive-grand",
+   "name": "Grand Christmas Basket",
+   "price": 250000,
+   "options": [
+    "Classic red & green",
+    "Modern gold",
+    "Family fun"
+   ]
+  },
+  {
+   "id": "year-well-spent",
+   "name": "A Year Well Spent",
+   "price": 135000,
+   "options": [
+    "Warm & classic",
+    "Green & gold",
+    "Bright celebration"
+   ]
+  },
+  {
+   "id": "team-thanks",
+   "name": "Team Thank-you",
+   "price": 95000,
+   "options": [
+    "GiftHub UG wrap",
+    "Company colours",
+    "Logo card"
+   ]
+  },
+  {
+   "id": "desk-hero",
+   "name": "Desk Hero Set",
+   "price": 65000,
+   "options": [
+    "Recipient name",
+    "Company logo",
+    "No branding"
+   ]
+  },
+  {
+   "id": "executive-set",
+   "name": "Executive Appreciation Set",
+   "price": 170000,
+   "options": [
+    "Classic black",
+    "Warm brown",
+    "Navy"
+   ]
+  },
+  {
+   "id": "always-you",
+   "name": "Always You",
+   "price": 145000,
+   "options": [
+    "Deep red",
+    "Soft blush",
+    "White romance"
+   ]
+  },
+  {
+   "id": "her-signature",
+   "name": "Her Signature Scent",
+   "price": 180000,
+   "options": [
+    "Floral",
+    "Warm & sweet",
+    "Fresh & clean"
+   ]
+  },
+  {
+   "id": "soft-life",
+   "name": "Soft Life Sunday",
+   "price": 115000,
+   "options": [
+    "Vanilla calm",
+    "Citrus lift",
+    "Rose garden"
+   ]
+  },
+  {
+   "id": "his-classic",
+   "name": "His Classic Gift Box",
+   "price": 165000,
+   "options": [
+    "Classic black",
+    "Warm brown",
+    "Silver"
+   ]
+  },
+  {
+   "id": "gentleman-mini",
+   "name": "Gentleman Mini",
+   "price": 85000,
+   "options": [
+    "Classic black",
+    "Warm brown"
+   ]
+  },
+  {
+   "id": "warm-thanks",
+   "name": "Warmest Thanks",
+   "price": 65000,
+   "options": [
+    "Bright mixed",
+    "Soft blush",
+    "White & green"
+   ]
+  },
+  {
+   "id": "custom-memory-mug",
+   "name": "Memory Mug & Photo Box",
+   "price": 45000,
+   "options": [
+    "One photo",
+    "Photo collage",
+    "Name + message"
+   ]
+  },
+  {
+   "id": "name-frame",
+   "name": "The Name Frame",
+   "price": 60000,
+   "options": [
+    "Clean white",
+    "Warm wood",
+    "Black & gold"
+   ]
+  },
+  {
+   "id": "photo-board-small",
+   "name": "Tabletop Photo Board",
+   "price": 65000,
+   "options": [
+    "6 × 8 inches",
+    "8 × 10 inches",
+    "12 × 16 inches"
+   ]
+  },
+  {
+   "id": "photo-board-gallery",
+   "name": "Gallery Memory Board",
+   "price": 150000,
+   "options": [
+    "16 × 20 inches",
+    "20 × 24 inches",
+    "24 × 30 inches"
+   ]
+  },
+  {
+   "id": "custom-wood-clock",
+   "name": "Signature Wooden Clock",
+   "price": 120000,
+   "options": [
+    "12 inches",
+    "16 inches",
+    "20 inches"
+   ]
+  },
+  {
+   "id": "wood-watch-box",
+   "name": "Wood Watch Gift Box",
+   "price": 185000,
+   "options": [
+    "Deep walnut",
+    "Warm teak",
+    "Two-tone wood"
+   ]
+  },
+  {
+   "id": "custom-notebook-set",
+   "name": "Personalised Notebook Set",
+   "price": 75000,
+   "options": [
+    "Forest green",
+    "Warm tan",
+    "Classic black"
+   ]
+  },
+  {
+   "id": "memory-frame-notes",
+   "name": "Frame & Notes From the Heart",
+   "price": 95000,
+   "options": [
+    "30 notes",
+    "50 notes",
+    "100 notes"
+   ]
+  },
+  {
+   "id": "bright-bouquet",
+   "name": "The Bright Bouquet",
+   "price": 55000,
+   "options": [
+    "Bright mixed",
+    "Coral & pink",
+    "Yellow sunshine"
+   ]
+  },
+  {
+   "id": "classic-roses",
+   "name": "Classic Roses",
+   "price": 70000,
+   "options": [
+    "Deep red",
+    "Soft blush",
+    "Pure white"
+   ]
+  },
+  {
+   "id": "premium-roses",
+   "name": "Premium Rose Story",
+   "price": 170000,
+   "options": [
+    "Deep red",
+    "Blush ombré",
+    "White romance"
+   ]
+  },
+  {
+   "id": "gentle-blooms",
+   "name": "Gentle Blooms",
+   "price": 60000,
+   "options": [
+    "Soft blush",
+    "White & green",
+    "Lilac mood"
+   ]
+  },
+  {
+   "id": "grand-arrangement",
+   "name": "The Grand Arrangement",
+   "price": 245000,
+   "options": [
+    "Bold romance",
+    "Modern white",
+    "Bright celebration"
+   ]
+  },
+  {
+   "id": "sunshine-blooms",
+   "name": "Sunshine Bouquet",
+   "price": 90000,
+   "options": [
+    "Yellow sunshine",
+    "Bright mixed",
+    "Soft peach"
+   ]
+  },
+  {
+   "id": "daisy-daylight-bouquet",
+   "name": "Daisy Daylight Bouquet",
+   "price": 75000,
+   "options": [
+    "Daylight regular",
+    "Daylight full",
+    "Daylight grand"
+   ]
+  },
+  {
+   "id": "sunflower-smile-bouquet",
+   "name": "Sunflower Smile Bouquet",
+   "price": 95000,
+   "options": [
+    "Five stems",
+    "Seven stems",
+    "Ten stems"
+   ]
+  },
+  {
+   "id": "lily-grace-vase",
+   "name": "Lily Grace Vase",
+   "price": 185000,
+   "options": [
+    "Grace regular",
+    "Grace full",
+    "Grace grand"
+   ]
+  },
+  {
+   "id": "kampala-money-bouquet",
+   "name": "Kampala Money Bouquet",
+   "price": 85000,
+   "options": [
+    "Arrangement only — add cash later",
+    "Add UGX 100,000 cash",
+    "Add UGX 200,000 cash",
+    "Add UGX 500,000 cash"
+   ],
+   "choicePrices": {
+    "Arrangement only — add cash later": 85000,
+    "Add UGX 100,000 cash": 185000,
+    "Add UGX 200,000 cash": 285000,
+    "Add UGX 500,000 cash": 585000
+   }
+  },
+  {
+   "id": "cash-popup-box",
+   "name": "Cash Pop-up Surprise Box",
+   "price": 65000,
+   "options": [
+    "Presentation only — add cash later",
+    "Add UGX 100,000 cash",
+    "Add UGX 200,000 cash",
+    "Add UGX 500,000 cash"
+   ],
+   "choicePrices": {
+    "Presentation only — add cash later": 65000,
+    "Add UGX 100,000 cash": 165000,
+    "Add UGX 200,000 cash": 265000,
+    "Add UGX 500,000 cash": 565000
+   }
+  },
+  {
+   "id": "money-pull-cake",
+   "name": "Celebration Money Pull Cake",
+   "price": 95000,
+   "options": [
+    "Cake only — add cash later",
+    "Add UGX 50,000 cash",
+    "Add UGX 100,000 cash",
+    "Add UGX 200,000 cash"
+   ],
+   "choicePrices": {
+    "Cake only — add cash later": 95000,
+    "Add UGX 50,000 cash": 145000,
+    "Add UGX 100,000 cash": 195000,
+    "Add UGX 200,000 cash": 295000
+   }
+  },
+  {
+   "id": "prosperity-money-frame",
+   "name": "Prosperity Money Frame",
+   "price": 110000,
+   "options": [
+    "Frame only — add cash later",
+    "Add UGX 100,000 cash",
+    "Add UGX 200,000 cash",
+    "Add UGX 500,000 cash"
+   ],
+   "choicePrices": {
+    "Frame only — add cash later": 110000,
+    "Add UGX 100,000 cash": 210000,
+    "Add UGX 200,000 cash": 310000,
+    "Add UGX 500,000 cash": 610000
+   }
+  },
+  {
+   "id": "balloon-cash-surprise",
+   "name": "Balloon Cash Reveal Box",
+   "price": 150000,
+   "options": [
+    "Presentation only — add cash later",
+    "Add UGX 100,000 cash",
+    "Add UGX 200,000 cash",
+    "Add UGX 500,000 cash"
+   ],
+   "choicePrices": {
+    "Presentation only — add cash later": 150000,
+    "Add UGX 100,000 cash": 250000,
+    "Add UGX 200,000 cash": 350000,
+    "Add UGX 500,000 cash": 650000
+   }
+  },
+  {
+   "id": "graduation-cash-fan",
+   "name": "Graduation Cash Fan",
+   "price": 80000,
+   "options": [
+    "Arrangement only — add cash later",
+    "Add UGX 100,000 cash",
+    "Add UGX 200,000 cash",
+    "Add UGX 500,000 cash"
+   ],
+   "choicePrices": {
+    "Arrangement only — add cash later": 80000,
+    "Add UGX 100,000 cash": 180000,
+    "Add UGX 200,000 cash": 280000,
+    "Add UGX 500,000 cash": 580000
+   }
+  },
+  {
+   "id": "cash-rose-heart-box",
+   "name": "Cash & Rose Heart Box",
+   "price": 135000,
+   "options": [
+    "Presentation only — add cash later",
+    "Add UGX 100,000 cash",
+    "Add UGX 200,000 cash",
+    "Add UGX 500,000 cash",
+    "Add UGX 1,000,000 cash"
+   ],
+   "choicePrices": {
+    "Presentation only — add cash later": 135000,
+    "Add UGX 100,000 cash": 235000,
+    "Add UGX 200,000 cash": 335000,
+    "Add UGX 500,000 cash": 635000,
+    "Add UGX 1,000,000 cash": 1135000
+   }
+  },
+  {
+   "id": "tulip-whisper-bouquet",
+   "name": "Tulip Whisper Bouquet",
+   "price": 195000,
+   "options": [
+    "Blush & ivory",
+    "All white",
+    "Mixed pastels"
+   ]
+  },
+  {
+   "id": "orchid-luxe-box",
+   "name": "Orchid Luxe Box",
+   "price": 260000,
+   "options": [
+    "Purple & white",
+    "White elegance",
+    "Pink celebration"
+   ]
+  },
+  {
+   "id": "carnation-colour-burst",
+   "name": "Carnation Colour Burst",
+   "price": 80000,
+   "options": [
+    "Coral mix",
+    "Pink & white",
+    "Bright mixed"
+   ]
+  },
+  {
+   "id": "babys-breath-cloud",
+   "name": "Baby’s Breath Cloud",
+   "price": 140000,
+   "options": [
+    "Blush romance",
+    "Pure white",
+    "Lilac accent"
+   ]
+  },
+  {
+   "id": "mini-party-cake",
+   "name": "Mini Party Cake",
+   "price": 45000,
+   "options": [
+    "Chocolate",
+    "Vanilla",
+    "Red velvet",
+    "Lemon"
+   ]
+  },
+  {
+   "id": "bento-box",
+   "name": "Bento & Cupcake Box",
+   "price": 85000,
+   "options": [
+    "Chocolate",
+    "Vanilla",
+    "Red velvet"
+   ]
+  },
+  {
+   "id": "signature-cake",
+   "name": "Signature Celebration Cake",
+   "price": 75000,
+   "options": [
+    "Chocolate",
+    "Vanilla",
+    "Red velvet",
+    "Lemon"
+   ]
+  },
+  {
+   "id": "flower-crown-cake",
+   "name": "Flower Crown Cake",
+   "price": 105000,
+   "options": [
+    "Chocolate",
+    "Vanilla",
+    "Red velvet"
+   ]
+  },
+  {
+   "id": "grand-party-cake",
+   "name": "Grand Party Cake",
+   "price": 150000,
+   "options": [
+    "Chocolate",
+    "Vanilla",
+    "Red velvet",
+    "Lemon"
+   ]
+  },
+  {
+   "id": "indulgence-box",
+   "name": "Sweet Indulgence Box",
+   "price": 100000,
+   "options": [
+    "Chocolate",
+    "Vanilla spice",
+    "Lemon"
+   ]
+  },
+  {
+   "id": "fruit-wellness",
+   "name": "Fresh Start Fruit Basket",
+   "price": 150000,
+   "options": [
+    "Mostly fruit",
+    "Fruit + treats",
+    "Low-sugar"
+   ]
+  },
+  {
+   "id": "family-fruit-feast",
+   "name": "Family Fruit Feast",
+   "price": 300000,
+   "options": [
+    "Fresh classic",
+    "Fruit + chocolate",
+    "Fruit + sparkling juice"
+   ]
+  },
+  {
+   "id": "treat-drawer",
+   "name": "Little Treat Drawer",
+   "price": 35000,
+   "options": [
+    "Chocolate lover",
+    "Sweet & salty",
+    "Tea break"
+   ]
+  },
+  {
+   "id": "tea-time",
+   "name": "Kampala Tea Time",
+   "price": 80000,
+   "options": [
+    "Tea first",
+    "Coffee first",
+    "A little of both"
+   ]
+  },
+  {
+   "id": "new-home-warmth",
+   "name": "New Home Warmth",
+   "price": 140000,
+   "options": [
+    "Warm neutral",
+    "Green garden",
+    "Bright modern"
+   ]
+  },
+  {
+   "id": "date-night-in",
+   "name": "Date Night In",
+   "price": 220000,
+   "options": [
+    "Romantic red",
+    "Soft & elegant",
+    "Playful bright"
+   ]
+  },
+  {
+   "id": "employee-token",
+   "name": "Employee Appreciation Token",
+   "price": 45000,
+   "options": [
+    "Company logo",
+    "Recipient name",
+    "No branding"
+   ]
+  },
+  {
+   "id": "client-harvest",
+   "name": "Client Harvest Basket",
+   "price": 215000,
+   "options": [
+    "Company colours",
+    "Logo card",
+    "Minimal wrap"
+   ]
+  },
+  {
+   "id": "vip-client",
+   "name": "VIP Client Collection",
+   "price": 380000,
+   "options": [
+    "Company colours",
+    "Logo card",
+    "Executive minimal"
+   ]
+  },
+  {
+   "id": "perfume-rose-signature",
+   "name": "Rose & Scent Signature",
+   "price": 135000,
+   "options": [
+    "Floral & soft",
+    "Warm & sweet",
+    "Fresh & bright"
+   ]
+  },
+  {
+   "id": "gentleman-scent-box",
+   "name": "Gentleman Scent Box",
+   "price": 140000,
+   "options": [
+    "Woody & warm",
+    "Fresh & clean",
+    "Deep & spicy"
+   ]
+  },
+  {
+   "id": "scent-bloom-celebration",
+   "name": "Scent & Bloom Celebration",
+   "price": 250000,
+   "options": [
+    "Romantic floral",
+    "Vanilla amber",
+    "Clean citrus"
+   ]
+  },
+  {
+   "id": "restore-self-care",
+   "name": "Restore Self-care Hamper",
+   "price": 165000,
+   "options": [
+    "Lavender calm",
+    "Citrus refresh",
+    "Rose comfort"
+   ]
+  },
+  {
+   "id": "kampala-coffee-duo",
+   "name": "Kampala Coffee & Tea Duo",
+   "price": 150000,
+   "options": [
+    "Coffee first",
+    "Tea first",
+    "Balanced duo"
+   ]
+  },
+  {
+   "id": "skin-glow-box",
+   "name": "Everyday Glow Skincare Box",
+   "price": 145000,
+   "options": [
+    "Hydrate & glow",
+    "Gentle daily care",
+    "Balance & refresh"
+   ]
+  },
+  {
+   "id": "gentleman-grooming-box",
+   "name": "Gentleman Skin & Grooming Box",
+   "price": 160000,
+   "options": [
+    "Daily skin care",
+    "Beard & skin",
+    "Fresh & simple"
+   ]
+  },
+  {
+   "id": "comfort-heat-belt",
+   "name": "Rechargeable Comfort Heat Belt",
+   "price": 110000,
+   "options": [
+    "Soft coral",
+    "Forest green",
+    "Warm neutral"
+   ]
+  },
+  {
+   "id": "period-care-box",
+   "name": "Period Comfort Care Box",
+   "price": 95000,
+   "options": [
+    "Cosy calm",
+    "Sweet comfort",
+    "Tea & warmth"
+   ]
+  },
+  {
+   "id": "phone-essentials-box",
+   "name": "Phone Essentials Gift Box",
+   "price": 180000,
+   "options": [
+    "Forest green",
+    "Classic black",
+    "Cream & coral"
+   ]
+  },
+  {
+   "id": "phone-upgrade-gift",
+   "name": "Smartphone Upgrade Gift",
+   "price": 600000,
+   "options": [
+    "Pixel 5 — 128GB",
+    "Pixel 7a — 128GB",
+    "Pixel 8 — 128GB",
+    "Pixel 9 — 128GB"
+   ],
+   "choicePrices": {
+    "Pixel 5 — 128GB": 600000,
+    "Pixel 7a — 128GB": 800000,
+    "Pixel 8 — 128GB": 1180000,
+    "Pixel 9 — 128GB": 1730000
+   }
+  },
+  {
+   "id": "creator-phone-kit",
+   "name": "Smartphone Creator Kit",
+   "price": 220000,
+   "options": [
+    "Starter creator",
+    "Video call ready",
+    "Content day"
+   ]
+  },
+  {
+   "id": "travel-tech-hamper",
+   "name": "Travel Tech Hamper",
+   "price": 280000,
+   "options": [
+    "Forest & coral",
+    "Classic black",
+    "Warm neutral"
+   ]
+  },
+  {
+   "id": "jewellery-signature-box",
+   "name": "Signature Jewellery Box",
+   "price": 220000,
+   "options": [
+    "Gold tone",
+    "Silver tone",
+    "Rose gold tone"
+   ]
+  },
+  {
+   "id": "personalised-bracelet",
+   "name": "Engraved Bracelet & Rose",
+   "price": 95000,
+   "options": [
+    "Name",
+    "Initials",
+    "Short date"
+   ]
+  },
+  {
+   "id": "couples-jewellery-set",
+   "name": "Together Jewellery Set",
+   "price": 250000,
+   "options": [
+    "Matching bracelets",
+    "Pendant pair",
+    "Bracelet & necklace"
+   ]
+  },
+  {
+   "id": "church-thanksgiving-hamper",
+   "name": "Church Thanksgiving Hamper",
+   "price": 180000,
+   "options": [
+    "Warm harvest",
+    "Green & gold",
+    "Classic neutral"
+   ]
+  },
+  {
+   "id": "church-leader-appreciation",
+   "name": "Church Leader Appreciation Box",
+   "price": 280000,
+   "options": [
+    "Leader name",
+    "Church logo",
+    "Scripture message"
+   ]
+  },
+  {
+   "id": "romantic-room-setup",
+   "name": "Romantic Room Surprise",
+   "price": 450000,
+   "options": [
+    "Burgundy & gold",
+    "Blush romance",
+    "Classic red"
+   ]
+  },
+  {
+   "id": "birthday-room-setup",
+   "name": "Birthday Room Styling",
+   "price": 350000,
+   "options": [
+    "Bright celebration",
+    "Elegant neutrals",
+    "Pastel party"
+   ]
+  },
+  {
+   "id": "proposal-room-setup",
+   "name": "Proposal Room Experience",
+   "price": 650000,
+   "options": [
+    "Red romance",
+    "White & gold",
+    "Blush garden"
+   ]
+  },
+  {
+   "id": "ultimate-celebration",
+   "name": "The Ultimate Celebration",
+   "price": 1500000,
+   "options": [
+    "Burgundy & gold",
+    "Forest & coral",
+    "Classic black & cream"
+   ]
+  }
+ ]
+}
