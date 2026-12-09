@@ -8,11 +8,12 @@
   },
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
+    "deploy": "wrangler d1 migrations apply gifthub-ug-db --remote && wrangler deploy",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:migrate:local": "wrangler d1 migrations apply gifthub-ug-db --local",
-    "db:migrate:remote": "wrangler d1 migrations apply gifthub-ug-db --remote"
+    "db:migrate:remote": "wrangler d1 migrations apply gifthub-ug-db --remote",
+    "build": "wrangler deploy --dry-run --outdir .wrangler/dry-run"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.11.1",

@@ -11,41 +11,67 @@ GiftHub UG is a static storefront (`dist/`) served by a small Cloudflare Worker
 | R2 bucket | binding `PAYMENT_PROOFS`, name `gifthub-ug-proofs` | Customer payment screenshots / PDFs |
 | Secrets | `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, optional `TELEGRAM_*` | Owner sign-in and notifications |
 
-Every push to `main` runs the tests and, once the secrets below exist, deploys
-the Worker (`.github/workflows/deploy.yml`). Pull requests only run the tests.
-Until the secrets are set the deploy job prints a notice and skips, so merging
-is safe before the one-time setup is done.
+**How it deploys today.** The `gifthub-ug` Worker is deployed by **Cloudflare
+Workers Builds**, the Git integration connected to this repository in the
+Cloudflare dashboard (Workers & Pages → gifthub-ug → Settings → Build). It
+already serves `gifthubug.creedmotions.store`: every push to `main` runs the
+build and `npx wrangler deploy` with this repo's `wrangler.jsonc`. GitHub
+Actions (`.github/workflows/ci.yml`) only runs the tests; it never deploys, so
+there is exactly one deploy path.
 
-## One-time setup
+**Why the Workers Build is failing on the `order-desk` branch.** `wrangler.jsonc`
+now binds a D1 database (`gifthub-ug-db`) and an R2 bucket (`gifthub-ug-proofs`)
+that do not exist on the account yet, and the D1 `database_id` is a placeholder.
+The bundle itself is fine (`npx wrangler deploy --dry-run` passes locally and in
+CI); the deploy step is what fails. A failed build never replaces the live
+deployment, so the storefront stays up, but **the order backend cannot go live
+until the steps below are done**. Do them before merging; after the resources
+exist, re-run the build from the dashboard or push a new commit.
 
-### 1. Cloudflare resources
+## One-time setup (before merging)
 
-Install wrangler (`npm i -g wrangler` or use `npx wrangler`), sign in with
-`wrangler login`, then from the repo root:
+### 1. Create the Cloudflare resources
+
+Sign in with `npx wrangler login` if needed, then from the repo root:
 
 ```bash
 npx wrangler d1 create gifthub-ug-db
 ```
 
-Copy the `database_id` it prints: it goes into the `CF_D1_DATABASE_ID` GitHub
-secret (step 3). Then create the bucket:
-
 ```bash
 npx wrangler r2 bucket create gifthub-ug-proofs
 ```
 
-The migrations are applied automatically by the deploy workflow. To apply them
-by hand instead (for example before the first deploy), put the database id into
-`wrangler.jsonc` temporarily, or run:
+### 2. Put the real database id in `wrangler.jsonc` and commit it
+
+`wrangler d1 create` prints a `database_id`. Replace the placeholder
+`00000000-0000-4000-8000-000000000000` in `wrangler.jsonc` with it, then
+commit and push on the `order-desk` branch (a D1 id is not a secret). Apply the
+schema once by hand so the first deploy already has its tables:
 
 ```bash
-npx wrangler d1 migrations apply gifthub-ug-db --remote
+npm run db:migrate:remote
 ```
 
-### 2. Worker secrets
+### 3. Let Workers Builds run migrations on every deploy (recommended)
 
-After the first successful deploy has created the `gifthub-ug` Worker, set its
-runtime secrets (each command prompts for the value):
+In the dashboard: Workers & Pages → gifthub-ug → Settings → Build → **Deploy
+command**, set it to:
+
+```text
+npm run deploy
+```
+
+That script runs `wrangler d1 migrations apply gifthub-ug-db --remote` and then
+`wrangler deploy`, so future schema changes in `migrations/` apply themselves.
+If the build's token is not allowed to run D1 migrations, leave the deploy
+command as `npx wrangler deploy` and run `npm run db:migrate:remote` yourself
+whenever a new migration is added.
+
+### 4. Worker secrets
+
+Set these on the Worker (dashboard: Settings → Variables and Secrets, or the
+commands below; each prompts for the value):
 
 ```bash
 npx wrangler secret put ADMIN_PASSWORD --name gifthub-ug
@@ -75,32 +101,10 @@ Until `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` are set, `/admin` shows a
 "not configured" message and the login endpoint returns 503. The storefront and
 customer order pages work regardless.
 
-### 3. GitHub repository secrets
+### 5. Merge and check
 
-Settings → Secrets and variables → Actions → New repository secret:
-
-| Secret | Value |
-|--------|-------|
-| `CLOUDFLARE_API_TOKEN` | API token created from the "Edit Cloudflare Workers" template, with **D1 Edit** and **Workers R2 Storage Edit** added |
-| `CLOUDFLARE_ACCOUNT_ID` | From the Cloudflare dashboard (Workers & Pages → overview, right-hand column) |
-| `CF_D1_DATABASE_ID` | The id printed by `wrangler d1 create gifthub-ug-db` |
-
-The workflow substitutes `CF_D1_DATABASE_ID` for the placeholder id in
-`wrangler.jsonc` at deploy time, so the real id never needs to be committed.
-
-Then push to `main` (or run the workflow manually). The first deploy publishes
-the site at `gifthub-ug.<your-subdomain>.workers.dev`.
-
-### 4. Custom domain (gifthubug.creedmotions.store)
-
-The `creedmotions.store` zone is on Cloudflare. In the Cloudflare dashboard:
-Workers & Pages → `gifthub-ug` → Settings → Domains & Routes → **Add custom
-domain** → `gifthubug.creedmotions.store`. Cloudflare creates the record for the
-Worker itself; remove or disable whatever currently serves that hostname (the
-GitHub Pages deployment and its DNS record) once the Worker is live, so the
-API routes are reachable. Do this by hand, after checking the workers.dev URL.
-
-### 5. Smoke test after the first deploy
+Merge the PR. Workers Builds deploys `main`; the build must show green in the
+dashboard and on the commit. Then smoke test:
 
 1. Open the site, add a gift, place an order: the bag shows a `GHU-…` reference
    and an "Open my order page" button.
@@ -110,6 +114,17 @@ API routes are reachable. Do this by hand, after checking the workers.dev URL.
 4. In `/admin`, approve the payment: a `GHU-R-…` receipt is issued and
    `/receipt?token=…` prints.
 5. Mark the order out for delivery and delivered.
+
+The custom domain needs no change: it is already attached to this Worker. The
+old GitHub Pages workflow was removed because nothing served from it.
+
+### If you would rather deploy from GitHub Actions
+
+Disconnect the Git integration first (Settings → Build → Disconnect), otherwise
+two systems deploy the same Worker. Then add a deploy job to
+`.github/workflows/ci.yml` that runs `npm run deploy` with
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets (token template
+"Edit Cloudflare Workers" plus D1 Edit and R2 Edit).
 
 ## Day to day
 

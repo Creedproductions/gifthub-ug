@@ -15,7 +15,8 @@
     {
       "binding": "DB",
       "database_name": "gifthub-ug-db",
-      // Replaced in CI with the real id (see .github/workflows/deploy.yml and DEPLOYMENT.md).
+      // Placeholder until the database exists: run `npx wrangler d1 create gifthub-ug-db`,
+      // paste the id it prints here and commit (see DEPLOYMENT.md).
       "database_id": "00000000-0000-4000-8000-000000000000",
       "migrations_dir": "migrations"
     }
