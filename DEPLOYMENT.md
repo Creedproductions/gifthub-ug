@@ -117,8 +117,15 @@ dashboard and on the commit. Then smoke test:
 
 Domains: `giftstoreug.creedmotions.store` (canonical) and the former
 `gifthubug.creedmotions.store` are both Workers custom domains of this Worker,
-declared under `routes` in `wrangler.jsonc`; the Worker answers the old host
-with a permanent redirect to the new one. The zone's nameservers are already
+declared under `routes` in `wrangler.jsonc`. A zone-level Cloudflare Redirect
+Rule ("gifthubug to giftstoreug", expression `http.host eq
+"gifthubug.creedmotions.store"`, 301 to the same path on the new host, query
+string preserved) already redirects the old host today, on http and https; the
+Worker also answers the old host with the same redirect once merged, as a
+fallback if the rule is ever removed. Google Search Console (Creed Productions
+account) has `giftstoreug.creedmotions.store` as a verified Domain property with
+`/sitemap.xml` submitted, and a Change of Address from the old property was
+confirmed on 2026-12-10. The zone's nameservers are already
 Cloudflare's, so Namecheap only holds the registration and needs no change.
 The old GitHub Pages workflow was removed because nothing served from it.
 
