@@ -1,6 +1,6 @@
-# Deploying GiftHub UG (Cloudflare Workers + D1 + R2)
+# Deploying Gift Store UG (Cloudflare Workers + D1 + R2)
 
-GiftHub UG is a static storefront (`dist/`) served by a small Cloudflare Worker
+Gift Store UG is a static storefront (`dist/`) served by a small Cloudflare Worker
 (`src/worker.ts`) that adds the order backend:
 
 | Piece | Where | Purpose |
@@ -14,7 +14,7 @@ GiftHub UG is a static storefront (`dist/`) served by a small Cloudflare Worker
 **How it deploys today.** The `gifthub-ug` Worker is deployed by **Cloudflare
 Workers Builds**, the Git integration connected to this repository in the
 Cloudflare dashboard (Workers & Pages → gifthub-ug → Settings → Build). It
-already serves `gifthubug.creedmotions.store`: every push to `main` runs the
+already serves `giftstoreug.creedmotions.store`: every push to `main` runs the
 build and `npx wrangler deploy` with this repo's `wrangler.jsonc`. GitHub
 Actions (`.github/workflows/ci.yml`) only runs the tests; it never deploys, so
 there is exactly one deploy path.
@@ -106,12 +106,12 @@ customer order pages work regardless.
 Merge the PR. Workers Builds deploys `main`; the build must show green in the
 dashboard and on the commit. Then smoke test:
 
-1. Open the site, add a gift, place an order: the bag shows a `GHU-…` reference
+1. Open the site, add a gift, place an order: the bag shows a `GSU-…` reference
    and an "Open my order page" button.
 2. Open `/admin`, sign in, confirm the order, save payment details.
 3. On the order page, the confirmed total and payment details appear within
    15 seconds; upload a screenshot as payment proof.
-4. In `/admin`, approve the payment: a `GHU-R-…` receipt is issued and
+4. In `/admin`, approve the payment: a `GSU-R-…` receipt is issued and
    `/receipt?token=…` prints.
 5. Mark the order out for delivery and delivered.
 

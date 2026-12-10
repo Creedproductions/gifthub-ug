@@ -25,7 +25,7 @@
     { "binding": "PAYMENT_PROOFS", "bucket_name": "gifthub-ug-proofs" }
   ],
   "vars": {
-    "SITE_ORIGIN": "https://gifthubug.creedmotions.store",
+    "SITE_ORIGIN": "https://giftstoreug.creedmotions.store",
     "WHATSAPP_NUMBER": "256771956299"
   },
   "observability": { "enabled": true }

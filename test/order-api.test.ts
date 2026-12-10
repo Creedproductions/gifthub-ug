@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest";
 import { api, ORIGIN, placeOrder, validOrder } from "./helpers";
 
 describe("POST /api/order", () => {
-  it("saves a valid order and returns a GHU reference and private link", async () => {
+  it("saves a valid order and returns a GSU reference and private link", async () => {
     const { response, orderNumber, accessToken, trackingPath } = await placeOrder();
     expect(response.status).toBe(201);
-    expect(orderNumber).toMatch(/^GHU-\d{6}-[A-Z0-9]{6}$/);
+    expect(orderNumber).toMatch(/^GSU-\d{6}-[A-Z0-9]{6}$/);
     expect(accessToken).toMatch(/^[a-f0-9]{64}$/);
     expect(trackingPath).toBe(`/track?token=${accessToken}`);
 
@@ -134,7 +134,7 @@ describe("static site", () => {
   it("still serves the storefront and marks private pages noindex", async () => {
     const home = await SELF.fetch(`${ORIGIN}/`);
     expect(home.status).toBe(200);
-    expect(await home.text()).toContain("GiftHub UG");
+    expect(await home.text()).toContain("Gift Store UG");
     for (const path of ["/admin", "/track", "/receipt"]) {
       const response = await SELF.fetch(`${ORIGIN}${path}`);
       expect(response.status, path).toBe(200);
@@ -142,5 +142,13 @@ describe("static site", () => {
     }
     expect((await SELF.fetch(`${ORIGIN}/api/nope`)).status).toBe(404);
     expect((await SELF.fetch(`${ORIGIN}/api/order`, { method: "DELETE" })).status).toBe(405);
+  });
+});
+
+describe("legacy hostname", () => {
+  it("redirects gifthubug.creedmotions.store permanently to the new host, keeping path and query", async () => {
+    const response = await SELF.fetch("https://gifthubug.creedmotions.store/track?token=abc", { redirect: "manual" });
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe("http://example.com/track?token=abc");
   });
 });

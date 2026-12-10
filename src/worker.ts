@@ -19,10 +19,16 @@ const routes: Record<string, Partial<Record<string, Handler>>> = {
 };
 
 const NO_INDEX_PATHS = new Set(["/admin", "/track", "/receipt"]);
+/** Former hostnames: permanently redirected to the canonical site so old links and search results keep working. */
+const LEGACY_HOSTS = new Set(["gifthubug.creedmotions.store", "www.gifthubug.creedmotions.store"]);
 
 export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
+    if (LEGACY_HOSTS.has(url.hostname)) {
+      const target = new URL(url.pathname + url.search, env.SITE_ORIGIN || "https://giftstoreug.creedmotions.store");
+      return Response.redirect(target.toString(), 301);
+    }
     const path = url.pathname.replace(/\/+$/, "") || "/";
     if (path.startsWith("/api/")) {
       const route = routes[path];

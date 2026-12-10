@@ -1,7 +1,7 @@
-# GiftHub UG image sources
+# Gift Store UG image sources
 
-- `dist/assets/gifthub-ug-logo-v1.png` — original full logo generated for GiftHub UG with OpenAI image generation.
-- `dist/assets/gifthub-icon-512.png` and responsive favicon variants — supplied GiftHub UG gift-box mark, prepared for browser tabs, saved shortcuts and search results.
+- `dist/assets/gift-store-icon-512.png` / `gift-store-icon-192.png` — gift-box brand icon generated with OpenAI image generation (the old "GiftHub UG" wordmark PNG was removed when the shop was renamed Gift Store UG; the wordmark is now text in the header, footer and receipt).
+- `dist/assets/gift-store-icon-512.png` and responsive favicon variants — supplied Gift Store UG gift-box mark, prepared for browser tabs, saved shortcuts and search results.
 
 Each catalogue product has its own distinct image. Images were selected by subject from Unsplash and downloaded at a consistent 4:3 crop for the storefront.
 
@@ -68,7 +68,7 @@ Each catalogue product has its own distinct image. Images were selected by subje
 
 ## Original generated catalogue photography
 
-The following original product images were created with OpenAI image generation for the GiftHub UG catalogue. Each uses a separate arrangement, flower type and composition so the storefront does not repeat photography.
+The following original product images were created with OpenAI image generation for the Gift Store UG catalogue. Each uses a separate arrangement, flower type and composition so the storefront does not repeat photography.
 
 | Product image | Original subject |
 |---|---|
@@ -87,7 +87,7 @@ The following original product images were created with OpenAI image generation 
 | graduation-cash-fan | Graduation cap and certificate with a wide cash fan arrangement |
 | cash-rose-heart-box | Velvet heart box with roses, chocolates and rolled cash sleeves |
 
-The following product images were created specifically for GiftHub UG using OpenAI image generation. They are distinct original assets and do not reuse third-party catalogue photography.
+The following product images were created specifically for Gift Store UG using OpenAI image generation. They are distinct original assets and do not reuse third-party catalogue photography.
 
 - Rose & Scent Signature
 - Gentleman Scent Box

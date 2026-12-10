@@ -1,6 +1,6 @@
 {
-  "name": "GiftHub UG",
-  "short_name": "GiftHub UG",
+  "name": "Gift Store UG",
+  "short_name": "Gift Store UG",
   "description": "Thoughtful gifts and delivery in Kampala, Uganda.",
   "start_url": "/",
   "display": "standalone",
@@ -8,13 +8,13 @@
   "theme_color": "#07382b",
   "icons": [
     {
-      "src": "assets/gifthub-icon-192.png",
+      "src": "assets/gift-store-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/gifthub-icon-512.png",
+      "src": "assets/gift-store-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

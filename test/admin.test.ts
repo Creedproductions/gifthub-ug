@@ -32,7 +32,7 @@ describe("admin auth", () => {
     const [, sig] = value.split(".");
     const expired = `ghu_admin=${Date.now() - 1000}.${sig}`;
     expect((await api("/api/admin/orders", { cookie: expired })).status).toBe(401);
-    expect((await adminPatch("", { orderNumber: "GHU-000000-AAAAAA", action: "confirm" })).status).toBe(401);
+    expect((await adminPatch("", { orderNumber: "GSU-000000-AAAAAA", action: "confirm" })).status).toBe(401);
   });
 
   it("logs out by clearing the cookie", async () => {
@@ -81,10 +81,10 @@ describe("admin order desk", () => {
     expect(customer.order).toMatchObject({ status: "confirmed_pending_payment", finalTotal: 285000, paymentDetails: null });
 
     // Send payment details.
-    let response = await adminPatch(cookie, { orderNumber, action: "payment_details", paymentMethod: "MTN Mobile Money", accountName: "GiftHub UG", accountNumber: "0771 956 299", channel: "both", instructionsNote: "Send the screenshot after paying." });
+    let response = await adminPatch(cookie, { orderNumber, action: "payment_details", paymentMethod: "MTN Mobile Money", accountName: "Gift Store UG", accountNumber: "0771 956 299", channel: "both", instructionsNote: "Send the screenshot after paying." });
     expect(response.status).toBe(200);
     customer = (await (await api(`/api/order?token=${accessToken}`)).json()) as { order: Record<string, unknown> };
-    expect(customer.order.paymentDetails).toMatchObject({ method: "MTN Mobile Money", accountName: "GiftHub UG", accountNumber: "0771 956 299", reference: orderNumber, note: "Send the screenshot after paying." });
+    expect(customer.order.paymentDetails).toMatchObject({ method: "MTN Mobile Money", accountName: "Gift Store UG", accountNumber: "0771 956 299", reference: orderNumber, note: "Send the screenshot after paying." });
 
     // Customer uploads proof.
     const form = new FormData();
@@ -109,7 +109,7 @@ describe("admin order desk", () => {
     expect(response.status).toBe(200);
     const approved = ((await response.json()) as { order: Record<string, unknown> }).order;
     expect(approved.status).toBe("payment_approved");
-    expect(approved.receipt_number).toMatch(/^GHU-R-\d{6}-[A-Z0-9]{6}$/);
+    expect(approved.receipt_number).toMatch(/^GSU-R-\d{6}-[A-Z0-9]{6}$/);
     expect(approved.receiptPath).toBe(`/receipt?token=${accessToken}`);
 
     // Totals are locked after approval.
@@ -173,6 +173,6 @@ describe("admin order desk", () => {
     expect(order).toMatchObject({ internal_note: "Regular customer", admin_note: "We will call you at 10am." });
     expect((order.events as unknown[]).length).toBe(2);
     expect((await adminPatch(cookie, { orderNumber, action: "explode" })).status).toBe(400);
-    expect((await adminPatch(cookie, { orderNumber: "GHU-000000-ZZZZZZ", action: "confirm" })).status).toBe(404);
+    expect((await adminPatch(cookie, { orderNumber: "GSU-000000-ZZZZZZ", action: "confirm" })).status).toBe(404);
   });
 });

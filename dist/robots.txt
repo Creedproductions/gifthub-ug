@@ -5,4 +5,4 @@ Disallow: /track
 Disallow: /receipt
 Disallow: /api/
 
-Sitemap: https://gifthubug.creedmotions.store/sitemap.xml
+Sitemap: https://giftstoreug.creedmotions.store/sitemap.xml

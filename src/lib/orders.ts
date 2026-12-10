@@ -111,8 +111,8 @@ export function randomCode(length: number) {
   const bytes = crypto.getRandomValues(new Uint8Array(length));
   return Array.from(bytes, (b) => ALPHABET[b % ALPHABET.length]).join("");
 }
-export const newOrderNumber = () => `GHU-${datePart()}-${randomCode(6)}`;
-export const newReceiptNumber = () => `GHU-R-${datePart()}-${randomCode(6)}`;
+export const newOrderNumber = () => `GSU-${datePart()}-${randomCode(6)}`;
+export const newReceiptNumber = () => `GSU-R-${datePart()}-${randomCode(6)}`;
 export const newAccessToken = () => crypto.randomUUID().replaceAll("-", "") + crypto.randomUUID().replaceAll("-", "");
 
 export const trackingPath = (token: string) => `/track?token=${encodeURIComponent(token)}`;

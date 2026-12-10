@@ -97,7 +97,7 @@ export async function lookupOrder(request: Request, env: Env) {
   const body = await readJson<{ orderNumber?: string; phone?: string }>(request, 5_000);
   const orderNumber = line(body?.orderNumber, 40).toUpperCase().replace(/\s+/g, "");
   const supplied = phone(body?.phone);
-  if (!/^GHU-\d{6}-[A-Z0-9]{6}$/.test(orderNumber) || phoneKey(supplied).length < 9) return fail("Enter your order reference (GHU-…) and the phone number used for the order.");
+  if (!/^GSU-\d{6}-[A-Z0-9]{6}$/.test(orderNumber) || phoneKey(supplied).length < 9) return fail("Enter your order reference (GSU-…) and the phone number used for the order.");
   const row = await getByNumber(env, orderNumber);
   if (!row || (phoneKey(row.customer_phone) !== phoneKey(supplied) && phoneKey(row.recipient_phone) !== phoneKey(supplied))) return fail("Those details do not match an order. Check the reference and phone number.", 404);
   return json({ orderNumber: row.order_number, trackingPath: trackingPath(row.access_token) });
