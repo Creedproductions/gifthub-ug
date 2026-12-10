@@ -115,8 +115,12 @@ dashboard and on the commit. Then smoke test:
    `/receipt?token=…` prints.
 5. Mark the order out for delivery and delivered.
 
-The custom domain needs no change: it is already attached to this Worker. The
-old GitHub Pages workflow was removed because nothing served from it.
+Domains: `giftstoreug.creedmotions.store` (canonical) and the former
+`gifthubug.creedmotions.store` are both Workers custom domains of this Worker,
+declared under `routes` in `wrangler.jsonc`; the Worker answers the old host
+with a permanent redirect to the new one. The zone's nameservers are already
+Cloudflare's, so Namecheap only holds the registration and needs no change.
+The old GitHub Pages workflow was removed because nothing served from it.
 
 ### If you would rather deploy from GitHub Actions
 

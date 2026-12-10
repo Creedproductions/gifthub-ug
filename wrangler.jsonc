@@ -4,6 +4,12 @@
   "main": "src/worker.ts",
   "compatibility_date": "2026-05-15",
   "compatibility_flags": ["nodejs_compat"],
+  // Both hostnames are Workers custom domains of this Worker. The old gifthubug host is
+  // kept so the Worker can 301-redirect it to the new canonical host (see src/worker.ts).
+  "routes": [
+    { "pattern": "giftstoreug.creedmotions.store", "custom_domain": true },
+    { "pattern": "gifthubug.creedmotions.store", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
