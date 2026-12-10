@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local `npm run dev`. Never commit .dev.vars.
+ADMIN_PASSWORD=choose-a-long-password
+ADMIN_SESSION_SECRET=any-random-string-of-32-or-more-characters
+# Optional order notifications
+# TELEGRAM_BOT_TOKEN=
+# TELEGRAM_CHAT_ID=

@@ -1,8 +1,38 @@
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "gifthub-ug",
+  "main": "src/worker.ts",
   "compatibility_date": "2026-05-15",
+  "compatibility_flags": ["nodejs_compat"],
+  // Both hostnames are Workers custom domains of this Worker. The old gifthubug host is
+  // kept so the Worker can 301-redirect it to the new canonical host (see src/worker.ts).
+  "routes": [
+    { "pattern": "giftstoreug.creedmotions.store", "custom_domain": true },
+    { "pattern": "gifthubug.creedmotions.store", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
-    "html_handling": "auto-trailing-slash"
-  }
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gifthub-ug-db",
+      // Placeholder until the database exists: run `npx wrangler d1 create gifthub-ug-db`,
+      // paste the id it prints here and commit (see DEPLOYMENT.md).
+      "database_id": "00000000-0000-4000-8000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "PAYMENT_PROOFS", "bucket_name": "gifthub-ug-proofs" }
+  ],
+  "vars": {
+    "SITE_ORIGIN": "https://giftstoreug.creedmotions.store",
+    "WHATSAPP_NUMBER": "256771956299"
+  },
+  "observability": { "enabled": true }
 }

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en-UG" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07382b"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Track your order | Gift Store UG</title><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="order.css"></head>
+<body data-page="track"><div id="siteHeader"><nav class="crawl-nav" aria-label="Gift Store UG"><a href="/">Gift Store UG</a><a href="shop">Shop gifts</a><a href="occasions">Occasions</a><a href="payments">Payments</a><a href="contact">Contact</a></nav></div>
+<main class="order-page shell" id="trackPage">
+  <section id="lookup">
+    <p class="kicker">Your order</p>
+    <h1>Track your gift order.</h1>
+    <p class="lede">Enter the order reference from your confirmation (it starts with <b>GSU</b>) and the phone number you used, and we will open your private order page.</p>
+    <div class="order-grid">
+      <div>
+        <form class="order-card form-grid" id="lookupForm" autocomplete="on">
+          <label>Order reference<input name="orderNumber" placeholder="GSU-261210-ABC123" required autocapitalize="characters" spellcheck="false"></label>
+          <label>Phone number used on the order<input name="phone" inputmode="tel" placeholder="0771 000 000" required></label>
+          <button class="btn btn-green full" type="submit">Open my order</button>
+          <p class="msg" id="lookupMsg" role="alert"></p>
+        </form>
+        <div class="order-card" id="recentOrders" hidden><span class="eyebrow">Orders placed on this device</span><div class="link-row" id="recentLinks"></div></div>
+      </div>
+      <aside class="order-card"><span class="eyebrow">How it works</span><ol class="step-list" style="padding-left:18px;margin:0"><li>We confirm availability, delivery and your final total.</li><li>Payment details appear on your order page and on WhatsApp.</li><li>Pay, attach the confirmation, and we approve it and issue your receipt.</li><li>Follow dispatch and delivery here.</li></ol><p class="muted" style="margin:14px 0 0;font-size:.85rem">Need help? <a href="https://wa.me/256771956299">WhatsApp +256 771 956 299</a></p></aside>
+    </div>
+  </section>
+  <section id="orderView" hidden></section>
+</main>
+<div id="siteFooter"></div><div id="storeUi"></div><script src="app.js"></script><script src="track.js"></script>
+</body></html>
